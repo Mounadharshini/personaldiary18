@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Personal Diary</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+
+  <!-- Animate.css -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+  <!-- AOS -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+  <!-- Custom Style -->
+  <style>
+    .loader-wrapper {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+
+    .loader {
+      border: 8px solid #f3f3f3;
+      border-top: 8px solid #ffc107;
+      border-radius: 50%;
+      width: 70px;
+      height: 70px;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #00c6ff, #0072ff);
+      width: 0%;
+      z-index: 1000;
+    }
+
+    .text-glow {
+      color: #fff;
+      text-shadow: 0 0 10px #ffcc70, 0 0 20px #ffa726, 0 0 30px #ff7043;
+    }
+
+    .text-light-emphasis {
+      color: #f0f0f0;
+      font-weight: 300;
+      letter-spacing: 0.5px;
+    }
+
+    .bubbles span {
+      position: absolute;
+      display: block;
+      width: 20px;
+      height: 20px;
+      background: rgba(255, 255, 255, 0.2);
+      animation: bubble 20s ease-in-out infinite;
+      bottom: -150px;
+      border-radius: 50%;
+      opacity: 0.5;
+    }
+
+    @keyframes bubble {
+      0% { transform: translateY(0) scale(1); opacity: 0.3; }
+      50% { opacity: 0.7; }
+      100% { transform: translateY(-1200px) scale(1.2); opacity: 0; }
+    }
+
+    .dark-mode {
+      background-color: #121212 !important;
+      color: #fff;
+    }
+
+    .dark-mode .navbar {
+      background-color: #1f1f1f !important;
+    }
+
+    .dark-mode .text-glow {
+      color: #ffeb3b;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Loader -->
+  <div class="loader-wrapper">
+    <div class="loader"></div>
+  </div>
+
+  <!-- Scroll Progress Bar -->
+  <div id="progress-bar"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#"><i class="bi bi-journal-bookmark-fill me-2"></i>My Diary</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-house-door-fill me-1"></i>Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="quotes.html"><i class="bi bi-chat-quote-fill me-1"></i>Quotes</a></li>
+          <li class="nav-item"><a class="nav-link" href="details.html"><i class="bi bi-person-vcard-fill me-1"></i>Personal Details</a></li>
+          <li class="nav-item"><a class="nav-link" href="profile.html"><i class="bi bi-person-circle me-1"></i>Profile</a></li>
+          <li class="nav-item"><a class="nav-link" href="settings.html"><i class="bi bi-gear-fill me-1"></i>Settings</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html"><i class="bi bi-envelope-fill me-1"></i>Contact</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html"><i class="bi bi-info-circle-fill me-1"></i>About</a></li>
+          <li class="nav-item"><a class="nav-link" href="help.html"><i class="bi bi-question-circle-fill me-1"></i>Help</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="vh-100 d-flex align-items-center justify-content-center text-center"
+    style="background: linear-gradient(to right, #3a1c71, #d76d77, #ffaf7b); position: relative; overflow: hidden;">
+    <div class="container position-relative text-white">
+      <h1 class="display-3 mb-4 animate__animated animate__fadeInDown text-glow">
+        Welcome to Your <span class="text-warning">Personal Diary</span>
+      </h1>
+      <p class="lead animate__animated animate__fadeInUp animate__delay-1s text-light-emphasis">
+        Capture your memories. Store your emotions. Live forever through words.
+      </p>
+      <a href="memo.html"
+        class="btn btn-outline-light btn-lg mt-4 animate__animated animate__bounceIn animate__delay-2s shadow-lg">
+        <i class="bi bi-pencil-square me-2"></i>Start Writing
+      </a>
+    </div>
+    <div class="bubbles">
+      <span style="left: 10%; animation-delay: 0s;"></span>
+      <span style="left: 25%; animation-delay: 1s;"></span>
+      <span style="left: 40%; animation-delay: 2s;"></span>
+      <span style="left: 55%; animation-delay: 3s;"></span>
+      <span style="left: 70%; animation-delay: 4s;"></span>
+      <span style="left: 85%; animation-delay: 5s;"></span>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white py-3 text-center">
+    <small>© 2025 My Personal Diary | Designed with ❤️</small>
+  </footer>
+
+  <!-- Dark Mode Toggle -->
+  <button onclick="toggleDarkMode()" class="btn btn-warning position-fixed bottom-0 end-0 m-4 shadow rounded-circle">
+    <i class="bi bi-moon-stars-fill"></i>
+  </button>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script>
+    AOS.init();
+    window.addEventListener("load", () => document.querySelector(".loader-wrapper").style.display = "none");
+
+    window.onscroll = function () {
+      let scrolled = (document.documentElement.scrollTop / (document.documentElement.scrollHeight - document.documentElement.clientHeight)) * 100;
+      document.getElementById("progress-bar").style.width = scrolled + "%";
+    }
+
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark-mode");
+      const navbar = document.querySelector('.navbar');
+      if (navbar.classList.contains('bg-dark')) {
+        navbar.classList.remove('bg-dark');
+        navbar.classList.add('bg-light', 'navbar-light');
+      } else {
+        navbar.classList.add('bg-dark');
+        navbar.classList.remove('bg-light', 'navbar-light');
+      }
+    }
+  </script>
+
+</body>
+
+</html>

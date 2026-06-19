@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Help - My Diary</title>
+
+  <!-- Bootstrap + Animate.css -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(-45deg, #ffecd2, #fcb69f, #ff9a9e, #fad0c4);
+      background-size: 400% 400%;
+      animation: gradientMove 15s ease infinite;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    @keyframes gradientMove {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    .help-section {
+      padding: 80px 20px;
+      text-align: center;
+      color: #333;
+    }
+
+    .faq-card {
+      background: #ffffffcc;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      padding: 30px;
+      margin-bottom: 30px;
+      transition: all 0.4s;
+    }
+
+    .faq-card:hover {
+      transform: translateY(-10px);
+      background: #fff;
+    }
+
+    /* Live Chatbox */
+    .chatbox-icon {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #ff6f91;
+      color: white;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      cursor: pointer;
+      z-index: 999;
+      animation: bounceIn 2s infinite;
+    }
+
+    .chatbox {
+      position: fixed;
+      bottom: 100px;
+      right: 30px;
+      width: 300px;
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      overflow: hidden;
+      display: none;
+      flex-direction: column;
+      z-index: 998;
+    }
+
+    .chatbox-header {
+      background: #ff6f91;
+      color: white;
+      padding: 10px;
+      font-weight: bold;
+    }
+
+    .chatbox-body {
+      height: 250px;
+      overflow-y: auto;
+      padding: 10px;
+      font-size: 14px;
+    }
+
+    .chatbox-footer {
+      padding: 10px;
+      display: flex;
+    }
+
+    .chatbox-footer input {
+      flex: 1;
+      border: none;
+      border-top: 1px solid #ccc;
+      padding: 8px;
+    }
+
+    .chatbox-footer button {
+      border: none;
+      background: #ff6f91;
+      color: white;
+      padding: 8px 12px;
+      margin-left: 5px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    footer {
+      margin-top: auto;
+      background: #222;
+      color: #fff;
+      text-align: center;
+      padding: 15px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">📖 My Diary</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="profile.html">Profile</a></li>
+        <li class="nav-item"><a class="nav-link active" href="#">Help</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Help Content -->
+<section class="help-section">
+  <h1 class="mb-5 animate__animated animate__fadeInDown" style="font-size:3rem; font-weight:bold;">How Can We Help You?</h1>
+
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="faq-card animate__animated animate__fadeInLeft">
+          <h4>📝 How to save a quote?</h4>
+          <p>Simply browse to the Quotes section, select your favorite, and click 'Save to Vault'.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="faq-card animate__animated animate__fadeInRight">
+          <h4>🔒 Is my data private?</h4>
+          <p>Yes! All your personal details and memories are securely stored and private to you only.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="faq-card animate__animated animate__fadeInLeft">
+          <h4>🖋 How can I add daily updates?</h4>
+          <p>Go to 'Profile' ➔ Click on 'Add Daily Update' ➔ Write your story ➔ Save!</p>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="faq-card animate__animated animate__fadeInRight">
+          <h4>🎨 Can I change my profile image?</h4>
+          <p>Yes, click 'Edit Profile' on your profile page and upload a new image anytime.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Live Chat Icon -->
+<div class="chatbox-icon" id="chatIcon" style=" cursor:pointer;">💬</div>
+
+<!-- Live Chat Box -->
+<div class="chatbox" id="chatBox" style="flex-direction:column; position:fixed; bottom:80px; right:30px; width:300px; background:white; border-radius:15px; box-shadow:0 5px 20px rgba(0,0,0,0.3); overflow:hidden;">
+  <div class="chatbox-header d-flex justify-content-between align-items-center p-2 bg-primary text-white">
+    <span>Live Chat</span>
+    <button onclick="closeChat()" style="background:none; border:none; color:white; font-size:20px;">❌</button>
+  </div>
+  <div class="chatbox-body p-2" id="chatBody" style="height:250px; overflow-y:auto;">
+    <p><strong>Support:</strong> Hello! 👋 How can I help you today?</p>
+  </div>
+  <div class="chatbox-footer p-2">
+    <input type="text" id="userMessage" class="form-control mb-2" placeholder="Type your question...">
+    <button class="btn btn-primary w-100" onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <small>© 2025 My Diary | Need more help? Contact us anytime!</small>
+</footer>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  
+  // Variables
+const chatIcon = document.getElementById('chatIcon');
+const chatBox = document.getElementById('chatBox');
+const chatBody = document.getElementById('chatBody');
+
+// Open/Close Chat
+chatIcon.addEventListener('click', () => {
+  chatBox.style.display = (chatBox.style.display === 'flex') ? 'none' : 'flex';
+});
+
+function closeChat() {
+  chatBox.style.display = 'none';
+}
+
+// Send message and simulate ChatGPT reply
+function sendMessage() {
+  const input = document.getElementById('userMessage');
+  const userText = input.value.trim();
+  
+  if (userText !== '') {
+    // User message
+    const userMsg = document.createElement('p');
+    userMsg.innerHTML = `<strong>You:</strong> ${userText}`;
+    chatBody.appendChild(userMsg);
+    input.value = '';
+
+    // Scroll down
+    chatBody.scrollTop = chatBody.scrollHeight;
+
+    // Simulated ChatGPT reply after 1 second
+    setTimeout(() => {
+      const botReply = document.createElement('p');
+      botReply.innerHTML = `<strong>Support:</strong> ${generateReply(userText)}`;
+      chatBody.appendChild(botReply);
+
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }, 1000);
+  }
+}
+
+// Fake ChatGPT-like reply generator
+function generateReply(userText) {
+  const text = userText.toLowerCase();
+
+  if (text.includes('hello') || text.includes('hi')) {
+    return "Hi there! 👋 How can I assist you?";
+  } else if (text.includes('problem') || text.includes('issue')) {
+    return "I'm sorry to hear that! Please explain the issue in detail.";
+  } else if (text.includes('thank')) {
+    return "You're welcome! Let me know if you need anything else.";
+  } else {
+    return "Thank you for reaching out! Our team will get back to you shortly.";
+  }
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Diary - Profile</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <!-- Animate.css -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+  <!-- Particles.js -->
+  <script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #e0f7fa, #f8bbd0);
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .profile-card {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0px 10px 30px rgba(0,0,0,0.1);
+      padding: 30px;
+      max-width: 700px;
+      margin: auto;
+      margin-top: 50px;
+      text-align: center;
+      transition: all 0.4s;
+      position: relative;
+    }
+
+    .profile-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .profile-pic {
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 5px solid #fff;
+      box-shadow: 0 0 20px rgba(0,0,0,0.15);
+      margin-bottom: 15px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .profile-pic:hover {
+      transform: scale(1.05);
+    }
+
+    .edit-btn {
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+      border: none;
+      border-radius: 30px;
+      color: white;
+      padding: 10px 30px;
+      margin-top: 20px;
+      transition: background 0.4s;
+    }
+
+    .edit-btn:hover {
+      background: linear-gradient(135deg, #ff6a00, #ee0979);
+      transform: scale(1.05);
+    }
+
+    .form-section {
+      margin-top: 20px;
+      display: none;
+    }
+
+    footer {
+      margin-top: auto;
+      background: #333;
+      color: white;
+      text-align: center;
+      padding: 15px;
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    .notification {
+      display: none;
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #28a745;
+      color: white;
+      padding: 15px;
+      border-radius: 10px;
+      font-size: 16px;
+      box-shadow: 0px 5px 15px rgba(0,0,0,0.3);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .dark-mode {
+      background: #333;
+      color: #fff;
+    }
+
+    .dark-mode .profile-card {
+      background: #444;
+      color: #fff;
+    }
+
+    .dark-mode .edit-btn {
+      background: linear-gradient(135deg, #ff6a00, #ee0979);
+    }
+
+    .dark-mode .profile-pic {
+      box-shadow: 0 0 20px rgba(255,255,255,0.3);
+    }
+
+    input:focus, textarea:focus {
+      border: 2px solid #0072ff;
+      box-shadow: 0 0 5px rgba(0, 114, 255, 0.5);
+      animation: pulse 1s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0% {
+        box-shadow: 0 0 5px rgba(0, 114, 255, 0.5);
+      }
+      50% {
+        box-shadow: 0 0 15px rgba(0, 114, 255, 0.8);
+      }
+      100% {
+        box-shadow: 0 0 5px rgba(0, 114, 255, 0.5);
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+<!-- Particles Background -->
+<div id="particles-js" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0;"></div>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">📖 My Diary</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="quotes.html">Quotes</a></li>
+        <li class="nav-item"><a class="nav-link active" href="#">Profile</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Profile Section -->
+<div class="container">
+  <div class="profile-card animate__animated animate__fadeInUp">
+    <label for="uploadPhoto">
+      <img id="profileImage" src="https://i.pravatar.cc/150?img=8" alt="Profile Picture" class="profile-pic animate__animated animate__zoomIn">
+    </label>
+    <input type="file" id="uploadPhoto" accept="image/*" onchange="previewImage(event)">
+    
+    <h3 id="profileName">John Doe</h3>
+    <p id="profileBio" class="text-muted">Dreamer | Believer | Achiever</p>
+
+    <button class="edit-btn animate__animated animate__pulse animate__infinite" onclick="toggleEditForm()">Edit Profile</button>
+
+    <!-- Editable Form -->
+    <div id="editForm" class="form-section animate__animated animate__fadeIn">
+      <div class="row">
+        <div class="col-md-6 mb-2">
+          <input type="text" id="fullName" class="form-control" placeholder="Full Name">
+        </div>
+        <div class="col-md-6 mb-2">
+          <input type="email" id="email" class="form-control" placeholder="Email Address">
+        </div>
+        <div class="col-md-6 mb-2">
+          <input type="tel" id="phone" class="form-control" placeholder="Phone Number">
+        </div>
+        <div class="col-md-6 mb-2">
+          <input type="date" id="dob" class="form-control" placeholder="Date of Birth">
+        </div>
+        <div class="col-md-12 mb-2">
+          <input type="text" id="address" class="form-control" placeholder="Address">
+        </div>
+        <div class="col-md-12 mb-2">
+          <textarea id="bio" rows="3" class="form-control" placeholder="Short Bio/About You"></textarea>
+        </div>
+      </div>
+
+      <button class="btn btn-success mt-3" onclick="saveProfile()">Save Profile</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- Notification -->
+<div class="notification" id="notification">Profile updated successfully!</div>
+
+<!-- Footer -->
+<footer>
+  <small>© 2025 My Diary | Made with ❤️ and Dreams</small>
+</footer>
+
+<!-- Bootstrap Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- JavaScript -->
+<script>
+  // Particles.js Config
+  particlesJS('particles-js', {
+    particles: {
+      number: {
+        value: 80,
+        density: {
+          enable: true,
+          value_area: 800
+        }
+      },
+      color: {
+        value: '#ff6a00'
+      },
+      shape: {
+        type: 'circle',
+        stroke: {
+          width: 0,
+          color: '#000000'
+        }
+      },
+      opacity: {
+        value: 0.5,
+        random: true,
+        anim: {
+          enable: true,
+          speed: 1,
+          opacity_min: 0.1,
+          sync: false
+        }
+      },
+      size: {
+        value: 3,
+        random: true,
+        anim: {
+          enable: false
+        }
+      },
+      move: {
+        enable: true,
+        speed: 1,
+        direction: 'random',
+        random: true,
+        straight: false,
+        out_mode: 'out',
+        attract: {
+          enable: false,
+          rotateX: 600,
+          rotateY: 1200
+        }
+      }
+    },
+    interactivity: {
+      detect_on: 'canvas',
+      events: {
+        onhover: {
+          enable: true,
+          mode: 'repulse'
+        }
+      }
+    }
+  });
+
+  function toggleEditForm() {
+    const form = document.getElementById('editForm');
+    form.style.display = form.style.display === 'block' ? 'none' : 'block';
+  }
+
+  function saveProfile() {
+    const name = document.getElementById('fullName').value;
+    const bio = document.getElementById('bio').value;
+
+    if (name) document.getElementById('profileName').innerText = name;
+    if (bio) document.getElementById('profileBio').innerText = bio;
+
+    showNotification();
+    document.getElementById('editForm').style.display = 'none';
+  }
+
+  function showNotification() {
+    const notification = document.getElementById('notification');
+    notification.style.display = 'block';
+    setTimeout(() => notification.style.opacity = 1, 100);
+    setTimeout(() => notification.style.opacity = 0, 3000);
+  }
+
+  function previewImage(event) {
+    const reader = new FileReader();
+    reader.onload = function() {
+      const output = document.getElementById('profileImage');
+      output.src = reader.result;
+      output.classList.add('animate__animated', 'animate__flipInY');
+    };
+    reader.readAsDataURL(event.target.files[0]);
+  }
+
+</script>
+
+</body>
+</html>

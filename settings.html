@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>e-Diary Settings</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Bootstrap & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Raleway', sans-serif;
+      background: linear-gradient(135deg, #a18cd1, #fbc2eb);
+      overflow-x: hidden;
+      position: relative;
+      min-height: 100vh;
+      color: #fff;
+      padding-bottom: 100px;
+    }
+
+    .floating-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 10%, transparent 10%) 0 0 / 5rem 5rem;
+      animation: floatBg 20s linear infinite;
+      z-index: -1;
+    }
+
+    @keyframes floatBg {
+      0% {
+        transform: translate(0, 0);
+      }
+
+      100% {
+        transform: translate(-50%, -50%);
+      }
+    }
+
+    .setting-box {
+      background: rgba(0, 0, 0, 0.5);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+      margin-top: 80px;
+    }
+
+    .form-switch .form-check-input {
+      height: 1.5rem;
+      width: 3rem;
+    }
+
+    .music-player {
+      margin-top: 40px;
+    }
+
+    #quoteVaultBtn {
+      position: fixed;
+      bottom: 90px;
+      right: 20px;
+      background: #6f42c1;
+      border: none;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      color: white;
+      font-size: 24px;
+      animation: bounce 2s infinite;
+      z-index: 999;
+    }
+
+    @keyframes bounce {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    #chatIcon {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #20c997;
+      border: none;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      font-size: 24px;
+      color: white;
+      z-index: 1000;
+    }
+
+    #chatBox {
+      display: none;
+      position: fixed;
+      bottom: 100px;
+      right: 20px;
+      width: 300px;
+      background: #222;
+      border-radius: 20px;
+      padding: 15px;
+      color: white;
+      z-index: 1000;
+    }
+
+    .typing-indicator {
+      display: none;
+      margin-top: 10px;
+      font-size: 14px;
+      color: #ccc;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="floating-bg"></div>
+
+  <div class="container">
+    <div class="setting-box">
+      <h2 class="text-center mb-4">⚙️ E-Diary Settings</h2>
+
+      <div class="form-check form-switch">
+        <input class="form-check-input" type="checkbox" id="darkModeToggle">
+        <label class="form-check-label" for="darkModeToggle">Dark Mode</label>
+      </div>
+
+      <div class="form-check form-switch mt-3">
+        <input class="form-check-input" type="checkbox" id="fontToggle">
+        <label class="form-check-label" for="fontToggle">Stylish Font</label>
+      </div>
+
+      <label class="mt-3">Font Size</label>
+      <input type="range" class="form-range" min="12" max="30" step="1" id="fontSizeRange">
+
+      <div class="music-player mt-4">
+        <label>🎵 Background Music</label>
+        <audio controls id="musicPlayer">
+          <source src="https://www.bensound.com/bensound-music/bensound-sunny.mp3" type="audio/mp3">
+          Your browser does not support audio.
+        </audio>
+      </div>
+      <hr class="my-4">
+      <label class="form-label mt-3">Diary Background</label>
+      <select class="form-select" onchange="changeDiaryBackground(this.value)">
+        <option value="gradient1">Roshy Gradient</option>
+        <option value="gradient2">Soft Blue Gradient</option>
+        <option value="solid">Solid Purple</option>
+      </select>
+
+      <div class="form-check form-switch mt-3">
+        <input class="form-check-input" type="checkbox" id="moodToggle">
+        <label class="form-check-label" for="moodToggle">Show Mood Tracker</label>
+      </div>
+
+      <div class="form-check form-switch mt-2">
+        <input class="form-check-input" type="checkbox" id="quoteNotif">
+        <label class="form-check-label" for="quoteNotif">Quote Notifications</label>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Floating Quote Vault Button -->
+  <button id="quoteVaultBtn" data-bs-toggle="modal" data-bs-target="#quoteModal">
+    <i class="fas fa-quote-left"></i>
+  </button>
+
+  <!-- Quote Vault Modal -->
+  <div class="modal fade" id="quoteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content text-dark p-3">
+        <div class="modal-header">
+          <h5 class="modal-title">📚 Quote Vault</h5>
+          <button class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p id="quoteDisplay">"Be yourself; everyone else is already taken." — Oscar Wilde</p>
+          <button class="btn btn-sm btn-outline-primary mt-2" onclick="loadRandomQuote()">New Quote</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Chat Icon & Box -->
+  <button id="chatIcon"><i class="fas fa-comment-dots"></i></button>
+  <div id="chatBox">
+    <div class="d-flex justify-content-between align-items-center">
+      <h6 class="mb-0">AI Diary Assistant</h6>
+      <button class="btn-close btn-sm" onclick="document.getElementById('chatBox').style.display='none';"></button>
+    </div>
+    <div id="chatLog" style="height:150px; overflow-y:auto; font-size:14px; margin-top:10px;"></div>
+    <input type="text" class="form-control mt-2" placeholder="Ask something..." onkeydown="handleChat(event)">
+    <div class="typing-indicator" id="typing">Typing...</div>
+  </div>
+
+
+  <!-- Particle Trail Canvas -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Toggle Settings
+    const body = document.body;
+    document.getElementById('darkModeToggle').onchange = function () {
+      body.style.background = this.checked ? '#121212' : 'linear-gradient(135deg, #a18cd1, #fbc2eb)';
+      body.style.color = this.checked ? '#fff' : '#000';
+    };
+    document.getElementById('fontToggle').onchange = function () {
+      body.style.fontFamily = this.checked ? 'cursive' : 'Raleway, sans-serif';
+    };
+    document.getElementById('fontSizeRange').oninput = function () {
+      body.style.fontSize = this.value + "px";
+    };
+
+    // Quote Generator
+    const quotes = [
+      "Believe you can and you're halfway there.",
+      "Don’t wait. The time will never be just right.",
+      "Everything you can imagine is real.",
+      "Be yourself; everyone else is already taken.",
+      "Turn your wounds into wisdom.",
+      "Do what you can, with what you have, where you are."
+    ];
+    function loadRandomQuote() {
+      const q = quotes[Math.floor(Math.random() * quotes.length)];
+      document.getElementById('quoteDisplay').innerText = `"${q}"`;
+    }
+
+    // Chatbox Toggle
+    document.getElementById('chatIcon').onclick = () => {
+      const box = document.getElementById('chatBox');
+      box.style.display = box.style.display === 'block' ? 'none' : 'block';
+    };
+    async function handleChat(e) {
+      if (e.key === 'Enter') {
+        const input = e.target;
+        const log = document.getElementById('chatLog');
+        const typing = document.getElementById('typing');
+        const msg = input.value.trim();
+        if (!msg) return;
+
+        log.innerHTML += `<div><strong>You:</strong> ${msg}</div>`;
+        typing.style.display = 'block';
+        input.disabled = true;
+
+        try {
+          const res = await fetch("https://api.openai.com/v1/chat/completions", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": "Bearer YOUR_OPENAI_API_KEY" // <-- Replace with your API key
+            },
+            body: JSON.stringify({
+              model: "gpt-3.5-turbo",
+              messages: [{ role: "user", content: msg }],
+              temperature: 0.7
+            })
+          });
+
+          const data = await res.json();
+          let reply = data.choices?.[0]?.message?.content || "";
+
+          // Fallback response
+          if (!reply || msg.toLowerCase().includes("hello") || msg.toLowerCase().includes("hi")) {
+            reply = "Thank you for reaching out! We'll get back to you shortly.";
+          }
+
+          log.innerHTML += `<div><strong>AI:</strong> ${reply}</div>`;
+        } catch (err) {
+          log.innerHTML += `<div><strong>AI:</strong> Failed to fetch response.</div>`;
+        }
+
+        input.disabled = false;
+        input.value = '';
+        typing.style.display = 'none';
+        log.scrollTop = log.scrollHeight;
+      }
+    }
+
+
+    // Particle Trail
+    const canvas = document.getElementById('particleCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    window.addEventListener('mousemove', e => {
+      for (let i = 0; i < 3; i++) {
+        particles.push({
+          x: e.clientX,
+          y: e.clientY,
+          radius: Math.random() * 3 + 1,
+          alpha: 1,
+          color: `rgba(255,255,255,0.6)`
+        });
+      }
+    });
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p, i) => {
+        p.y -= 1;
+        p.alpha -= 0.01;
+        if (p.alpha <= 0) particles.splice(i, 1);
+        else {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fillStyle = p.color.replace('0.6', p.alpha.toFixed(2));
+          ctx.fill();
+        }
+      });
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    // Keyboard Click Sound
+    const clickSound = new Audio("https://www.fesliyanstudios.com/play-mp3/6965");
+    window.addEventListener("keydown", () => clickSound.play());
+    function changeDiaryBackground(val) {
+      if (val === 'gradient2') {
+        body.style.background = 'linear-gradient(135deg, #89f7fe, #66a6ff)';
+      } else if (val === 'solid') {
+        body.style.background = '#6a11cb';
+      } else {
+        body.style.background = 'linear-gradient(135deg, #a18cd1, #fbc2eb)';
+      }
+    }
+
+  </script>
+</body>
+
+</html>
